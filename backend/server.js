@@ -32,6 +32,12 @@ app.post("/users", async (req, res) => {
   res.json({ message: "User created" });
 });
 
+app.delete("/users/:id", async (req, res) => {
+  const { id } = req.params;
+  await pool.query("DELETE FROM users WHERE id = $1", [id]);
+  res.json({ message: "User deleted" });
+});
+
 app.listen(5000, () => {
   console.log("Backend running on port 5000");
 });

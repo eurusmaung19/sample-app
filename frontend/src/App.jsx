@@ -20,6 +20,13 @@ function App() {
     fetchUsers();
   };
 
+  const deleteUser = async (id) => {
+    await fetch(`/api/users/${id}`, {
+      method: "DELETE",
+    });
+    fetchUsers();
+  };
+
   useEffect(() => {
     fetchUsers();
   }, []);
@@ -37,7 +44,15 @@ function App() {
 
       <ul>
         {users.map((u) => (
-          <li key={u.id}>{u.name}</li>
+          <li key={u.id}>
+            {u.name}
+            <button
+              onClick={() => deleteUser(u.id)}
+              style={{ marginLeft: "10px" }}
+            >
+              Delete
+            </button>
+          </li>
         ))}
       </ul>
     </div>
