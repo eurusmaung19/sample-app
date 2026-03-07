@@ -6,9 +6,24 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const [editingName, setEditingName] = useState("");
 
+  const API_KEY = "YOUR_SECRET_KEY"; // must match backend .env API_KEY
+  const BASE_URL = "http://52.66.242.168:5000/api"; // your backend URL
+
+  // Helper to add headers with API key
+  const fetchWithKey = (url, options = {}) => {
+    return fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": API_KEY,
+        ...(options.headers || {}),
+      },
+    });
+  };
+
   // Fetch all users
   const fetchUsers = async () => {
-    const res = await fetch("/api/users"); // adjust if backend runs on public IP
+    const res = await fetchWithKey(`${BASE_URL}/users`);
     const data = await res.json();
     setUsers(data);
   };
@@ -16,9 +31,8 @@ function App() {
   // Add a new user
   const addUser = async () => {
     if (!name) return;
-    await fetch("/api/users", {
+    await fetchWithKey(`${BASE_URL}/users`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name }),
     });
     setName("");
@@ -27,7 +41,7 @@ function App() {
 
   // Delete a user
   const deleteUser = async (id) => {
-    await fetch(`/api/users/${id}`, { method: "DELETE" });
+    await fetchWithKey(`${BASE_URL}/users/${id}`, { method: "DELETE" });
     fetchUsers();
   };
 
@@ -46,9 +60,8 @@ function App() {
   // Save updated user
   const saveUser = async (id) => {
     if (!editingName) return;
-    await fetch(`/api/users/${id}`, {
+    await fetchWithKey(`${BASE_URL}/users/${id}`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: editingName }),
     });
     setEditingId(null);
