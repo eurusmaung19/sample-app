@@ -6,7 +6,7 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const [editingName, setEditingName] = useState("");
 
-  const API_KEY = "YOUR_SECRET_KEY"; // must match backend .env API_KEY
+  const API_KEY = "someSecretKey123"; // must match backend .env API_KEY
   const BASE_URL = "http://52.66.242.168:5000/api"; // your backend URL
 
   // Helper to add headers with API key

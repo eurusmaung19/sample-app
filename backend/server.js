@@ -8,7 +8,7 @@ app.use(express.json());
 
 // 🔹 CORS: only allow your frontend
 const corsOptions = {
-  origin: "http://YOUR_FRONTEND_DOMAIN", // replace with your frontend URL, or use "*" for testing
+  origin: "http://65.1.132.118", // replace with your frontend URL, or use "*" for testing
 };
 app.use(cors(corsOptions));
 
